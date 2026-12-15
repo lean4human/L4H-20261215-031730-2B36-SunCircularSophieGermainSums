@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-031730-2B36-SunCircularSophieGermainSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "162230d4fb8882d07995a625f49591cb228f37ac0b9c67b44a0d7c3817561192",
+      "source": {
+        "revision": "d4c63eb0d897b39245eef202cbb69d6e79b32946",
+        "path": "README.md",
+        "sha256": "aebc122abbe62fb71ae8a61b85b5ca6fdfc338a8f219cc156feecfaf71fd085c",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 3, page 13 of version 9, Conjecture 3.12, dated September 8, 2013.",
+        "prior_credit": "Sun posed the circular permutation conjecture on September 8, 2013. Remark 3.12 gives the definition of a Sophie Germain prime and cites the infinitude conjecture as background. Version 9 gives no solution to Conjecture 3.12. Later solution status is unverified."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n>2$, there exists a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$ such that each of the $n+1$ adjacent sums $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ is of the form $\\frac{p+1}{6}$ for a Sophie Germain prime $p$. The prime may depend on the sum.",
+          "title": "Sun’s Conjecture 3.12 on cyclic adjacent sums from Sophie Germain primes",
+          "value": "The problem asks whether a prime-pair condition can hold on every edge of one cycle through a consecutive interval. An edge incident to the largest label would yield a Sophie Germain prime growing with the interval."
+        },
+        "zh": {
+          "statement": "对每个整数 $n>2$，都存在 $0,1,\\ldots,n$ 的一个循环排列 $(i_0,i_1,\\ldots,i_n)$，使得 $n+1$ 个相邻和 $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ 各自都可写成 $\\frac{p+1}{6}$，其中 $p$ 是索菲·热尔曼素数，并可随相邻和而变。",
+          "title": "孙智伟猜想 3.12：循环相邻和与索菲·热尔曼素数",
+          "value": "本题问能否将一段连续整数排成一圈，使每条边的相邻和都满足同一素数对条件。最大标号所在的边会给出随区间长度增长的索菲·热尔曼素数。"
+        }
+      }
+    }
+  }
 }
