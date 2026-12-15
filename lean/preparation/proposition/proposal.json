@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n>2$",
+      "id": "size",
+      "lean_fragment": "∀ n : ℕ, 2 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$",
+      "id": "permutation",
+      "lean_fragment": "∃ e : Fin (n + 1) ≃ Fin (n + 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each of the $n+1$ adjacent sums $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$",
+      "id": "cycle-edges",
+      "lean_fragment": "∀ i : Fin (n + 1),\n        ∃ p : ℕ, Nat.Prime p ∧ Nat.Prime (2 * p + 1) ∧\n          p + 1 = 6 * ((e i : ℕ) + (e (finRotate (n + 1) i) : ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The prime may depend on the sum.",
+      "id": "edgewise-witness",
+      "lean_fragment": "∀ i : Fin (n + 1),\n        ∃ p : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An integer $p$ is a Sophie Germain prime if both $p$ and $2p+1$ are prime.",
+      "id": "sophie-germain",
+      "lean_fragment": "Nat.Prime p ∧ Nat.Prime (2 * p + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is of the form $\\frac{p+1}{6}$ for a Sophie Germain prime $p$",
+      "id": "exact-quotient",
+      "lean_fragment": "p + 1 = 6 * ((e i : ℕ) + (e (finRotate (n + 1) i) : ℕ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4c63eb0d897b39245eef202cbb69d6e79b32946",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement requires a single cyclic permutation for each size and a prime witness for the sum on each edge, including the edge from the last term back to the first.",
+      "credit": "Zhi-Wei Sun posed Conjecture 3.12 on September 8, 2013. His accompanying Remark 3.12 gives the definition of a Sophie Germain prime.",
+      "motivation": "Sun asks whether consecutive integers can be arranged on a circle so that each adjacent sum gives rise to a Sophie Germain prime. The accompanying remark places the question in the context of the conjecture that there are infinitely many such primes.",
+      "statement": "For every integer $n>2$, there exists a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$ such that each of the $n+1$ adjacent sums $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ is of the form $\\frac{p+1}{6}$ for a Sophie Germain prime $p$. The prime may depend on the sum.",
+      "title": "Sun’s Conjecture 3.12 on cyclic adjacent sums from Sophie Germain primes"
+    },
+    "zh": {
+      "contribution": "形式陈述对每个规模要求同一个循环排列，并对每条边的相邻和分别要求素数见证，覆盖从末项回到首项的边。",
+      "credit": "孙智伟于 2013 年 9 月 8 日提出猜想 3.12，并在随后的备注 3.12 中给出索菲·热尔曼素数的定义。",
+      "motivation": "孙智伟问，能否把一段连续整数排成一个圈，使每个相邻和都对应一个索菲·热尔曼素数。随文备注将这道题置于此类素数是否有无穷多个的背景中。",
+      "statement": "对每个整数 $n>2$，都存在 $0,1,\\ldots,n$ 的一个循环排列 $(i_0,i_1,\\ldots,i_n)$，使得 $n+1$ 个相邻和 $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ 各自都可写成 $\\frac{p+1}{6}$，其中 $p$ 是索菲·热尔曼素数，并可随相邻和而变。",
+      "title": "孙智伟猜想 3.12：循环相邻和与索菲·热尔曼素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-031730-2B36-SunCircularSophieGermainSums",
+  "review_scope": {
+    "boundary_cases": "最小有效规模 n=3 有四个位置与四条循环边。最后一个位置 n 接回位置 0。因每条边连接不同的标号，边和在 1 到 2n−1 之间。p=2 或 p=3 时，p+1 无法等于 6 的整数倍。",
+    "correspondence": {
+      "conclusion": "每个 n 可取一个涵盖全部标号的循环排列。每条边的两端标号之和等于该边某个索菲·热尔曼素数 p 的 (p+1)/6，包括末项加首项。",
+      "correspondence": "README 第 5 行和第 13 行与 Target 第 4–8 行逐项对应。Fin (n + 1) 的自双射给出排列表，finRotate 给出循环后继。依次量化 n、该排列、所有位置、该位置的素数见证。最后一行在自然数中交叉相乘，精确表达每个和等于 (p+1)/6。",
+      "definitions": "该循环排列是对 0 到 n 的全部 n+1 个整数的一次枚举。相邻指后继位置，末位置的后继是首位置。备注 3.12 定义索菲·热尔曼素数 p 为 p 和 2p+1 均为素数。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "hypotheses": "n 取每个大于 2 的整数。由于该范围内的整数都是自然数，Lean 用自然数量化等价。项目保存的 assumptions 是索菲·热尔曼素数的定义。首尾值、n 的奇偶性及相邻和彼此不同均无额外约束。",
+      "reviewer": "site-review-q4rjLbefNgJ3d-5596Oq_fW5r9TkgUB20Ozk2HOHtYo",
+      "scope": "审核范围为猜想 3.12 的原命题及备注 3.12 的术语与背景。备注提及素数无穷性猜想。固定原文 v9 没有给出 3.12 的书面解答，审核材料也没有确证后续解答。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "source_statement": "孙智伟的《Some new problems in additive combinatorics》刊于 Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, 134–155。2020 年 3 月 2 日的 arXiv:1309.1679v9 在 PDF 和页眉均标为 13 的一页刊出第 3 节猜想 3.12，原文署日期 2013-09-08。原句为 “For any integer n > 2, there exists a circular permutation (i₀, i₁, …, iₙ) of 0, 1, …, n such that all the n + 1 adjacent sums i₀ + i₁, i₁ + i₂, …, iₙ₋₁ + iₙ, iₙ + i₀ are of the form (p + 1)/6, where p is a Sophie Germain prime.” https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=13"
+    },
+    "dependencies": "Target 导入 Mathlib，使用有限索引 Fin、双射 Equiv、循环后继 finRotate、Fin 到自然数的转换和 Nat.Prime。审核依据是冻结声明的静态语义及固定论文。",
+    "domains": "n 的有效范围为自然数 n≥3。位置和标号均为 Fin (n+1)，标号转换为自然数后取和，素数见证 p 及相关乘加均在自然数中。",
+    "nonvacuity": "n=3 属于量词范围。排列 (0,1,3,2) 的循环边和依次为 1、4、5、2，对应的 (p,2p+1) 依次为 (5,11)、(23,47)、(29,59)、(11,23)。这些小数对的两项均为素数，最后一对检验闭合边。",
+    "preparer": "site-publication-d4c63eb0d897b39245eef202cbb69d6e79b32946",
+    "reviewer": "site-review-q4rjLbefNgJ3d-5596Oq_fW5r9TkgUB20Ozk2HOHtYo",
+    "source_sha256": "aebc122abbe62fb71ae8a61b85b5ca6fdfc338a8f219cc156feecfaf71fd085c",
+    "target_digest": "162230d4fb8882d07995a625f49591cb228f37ac0b9c67b44a0d7c3817561192"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section 3, page 13 of version 9, Conjecture 3.12, dated September 8, 2013.",
+    "path": "README.md",
+    "prior_credit": "Sun posed the circular permutation conjecture on September 8, 2013. Remark 3.12 gives the definition of a Sophie Germain prime and cites the infinitude conjecture as background. Version 9 gives no solution to Conjecture 3.12. Later solution status is unverified.",
+    "revision": "d4c63eb0d897b39245eef202cbb69d6e79b32946",
+    "sha256": "aebc122abbe62fb71ae8a61b85b5ca6fdfc338a8f219cc156feecfaf71fd085c"
+  },
+  "source_digest": "aebc122abbe62fb71ae8a61b85b5ca6fdfc338a8f219cc156feecfaf71fd085c",
+  "sources": {
+    "README.md": {
+      "sha256": "aebc122abbe62fb71ae8a61b85b5ca6fdfc338a8f219cc156feecfaf71fd085c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    ∃ e : Fin (n + 1) ≃ Fin (n + 1),\n      ∀ i : Fin (n + 1),\n        ∃ p : ℕ, Nat.Prime p ∧ Nat.Prime (2 * p + 1) ∧\n          p + 1 = 6 * ((e i : ℕ) + (e (finRotate (n + 1) i) : ℕ))\n",
+    "state": "preparing",
+    "target_digest": "162230d4fb8882d07995a625f49591cb228f37ac0b9c67b44a0d7c3817561192"
+  },
+  "target_id": "proposition"
+}

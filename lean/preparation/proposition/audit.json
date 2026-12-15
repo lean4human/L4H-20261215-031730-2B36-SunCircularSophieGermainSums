@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0、1、2 在 Lean 中由前提排除，负整数同样不满足原文的 n>2。n=3 是首个有效规模。",
+      "clause": "size",
+      "conclusion": "任取有效 n，必须给出该 n 的循环排列及其所有边的见证。",
+      "definitions": "大于 2 的整数与满足 2<n 的自然数逐个对应。",
+      "dependencies": "使用自然数次序及其与非负整数的对应。",
+      "hypotheses": "原文与冻结目标都只设 n>2，保留所有奇偶情况且无上界。",
+      "nonvacuity": "n=3 满足前提，位置和标号都有四个。",
+      "quantifiers": "对所有 n 一致量化，条件 2<n 成立时才要求存在排列。",
+      "scope_and_credit": "README 第 5 行，Target 第 4 行。原范围来自孙智伟的猜想 3.12。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "位置 0 与 n 都在索引范围内，标号 0 与 n 可在任一位置。",
+      "clause": "permutation",
+      "conclusion": "双射保证每个标号恰出现一次。反过来，原文所给的任何排列都确定这样的双射。",
+      "definitions": "e 是从位置集 Fin (n+1) 到同型标号集的双射，e i 的自然数值是原文在位置 i 的标号，位置从 0 起算。",
+      "dependencies": "使用 Fin 的下标范围及 Equiv 的双射性质。",
+      "hypotheses": "标号集为 0 到 n，包含两端。没有指定首尾标号。",
+      "nonvacuity": "n=3 时 (0,1,3,2) 给出一个包含全体四个标号的双射。",
+      "quantifiers": "对每个有效 n 先存在一个 e，后续边条件均针对这一个 e。",
+      "scope_and_credit": "README 第 5 行，Target 第 5 行。双射编码对应猜想 3.12 的循环排列。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最后一个起点 n 对应原文的 iₙ+i₀。首个起点 0 对应 i₀+i₁。",
+      "clause": "cycle-edges",
+      "conclusion": "覆盖 i₀+i₁ 到 iₙ₋₁+iₙ 的 n 条顺次边以及 iₙ+i₀ 的闭合边，共 n+1 条。",
+      "definitions": "finRotate (n+1) 把 0 到 n−1 依次送到后继，并把 n 送回 0。取排列在当前和后继位置的标号，再把这两个标号转成自然数求和。",
+      "dependencies": "使用 finRotate 的循环后继与 Fin 到自然数的标号转换。",
+      "hypotheses": "n≥3，给出至少四个位置。相邻标号来自同一个双射。",
+      "nonvacuity": "对 (0,1,3,2)，闭合边为 2+0，给出和 2 及见证 p=11。",
+      "quantifiers": "∀ i : Fin (n+1) 检查起点为每个位置的循环边。",
+      "scope_and_credit": "README 第 5 行，Target 第 6–8 行。原文明确列出闭合项。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许相同的边和与见证，也允许不同边使用不同素数。",
+      "clause": "edgewise-witness",
+      "conclusion": "同一个排列上每条边都有合格见证。边和相等时可用同一素数。",
+      "definitions": "设该边的自然数和为 s。等式 p+1=6s 唯一确定该边的 p。",
+      "dependencies": "使用全称位置量词和其内部存在量词，以及自然数等式的消去律。",
+      "hypotheses": "原文中 all the n + 1 adjacent sums 各自属于由索菲·热尔曼素数产生的形式。",
+      "nonvacuity": "n=3 的例子有四个不同的边和，各边对应的见证随之不同。",
+      "quantifiers": "先对给定 e 量化每个位置 i，再取 ∃ p : ℕ，见证可依赖于该边。",
+      "scope_and_credit": "README 第 5 行末句，Target 第 6–7 行。末句明确展开孙智伟原文逐边适用的含义。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=2 或 p=3 符合素数对的定义，但其 p+1 分别为 3 或 4，无法满足该题的精确和式。",
+      "clause": "sophie-germain",
+      "conclusion": "见证必须恰具备 p 和 2p+1 的素性，所得条件与备注 3.12 相同。",
+      "definitions": "Nat.Prime p 与 Nat.Prime (2 * p + 1) 以合取表达原文定义。",
+      "dependencies": "使用自然数乘加、合取和 Nat.Prime。",
+      "hypotheses": "素数 p 为正，因此从原文的整数表述换成自然数不会遗失见证。自然数运算 2*p+1 与原文算式相同。",
+      "nonvacuity": "p=5 时第二个素数为 11，且 p+1=6，可用于边和 1。",
+      "quantifiers": "每个边见证 p 同时接受两次素性检验。",
+      "scope_and_credit": "README 第 13 行，Target 第 7 行。登记的备注 3.12 提供背景定义。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 6 不整除 p+1，该 p 无法通过等式。两个标号虽都在 0 到 n，求和可以大于 n 而保留其实际数值。",
+      "clause": "exact-quotient",
+      "conclusion": "等式同时保证 6 整除 p+1，以及商恰为当前边和。无需另增整除假设。",
+      "definitions": "令 s 为两个自然数标号的和。因 6 可约去，精确分式等式 s=(p+1)/6 与 p+1=6s 等价。",
+      "dependencies": "使用自然数乘加与正分母下的精确分式等价。",
+      "hypotheses": "原文和两种管理题面分子均为 p+1，分母均为 6。Lean 在标号转换为自然数后求和，故和按普通整数计算。",
+      "nonvacuity": "n=3 例中的边 3 与 2 的和为 5，p=29 给出 30=6×5，且 59 为素数。",
+      "quantifiers": "等式对每条边和其对应的素数见证分别成立。",
+      "scope_and_credit": "README 第 5 行，Target 第 8 行。等式保持孙智伟原文的分式。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e13c41e82217da854b04cacaef9b09ac63ac385f7f0409d64006bc2e87a82f0",
+  "repository": "lean4human/L4H-20261215-031730-2B36-SunCircularSophieGermainSums",
+  "reviewer_operation": "site-review-q4rjLbefNgJ3d-5596Oq_fW5r9TkgUB20Ozk2HOHtYo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与同目录 identity.json 一致。直接从 PDF 第 13 页核对了 source-item.json 的题号、日期和完整原句，排版断行、空白及数学记号的 LaTeX 转写相符。标题页核定作者、刊物、卷期页码与 arXiv v9 日期。README 第 5 行是等义英文重述，将原文逐个相邻和的存在条件明示为素数可随和而变。备注 3.12 提供定义并陈述无穷性猜想为背景。附近猜想 3.11 及其有限范围核验、猜想 3.13 及其例子各属相应题号。固定论文 v9 未给出 3.12 的书面证明或反例。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=13\n\n管理记录 admin-current.json 与 registered-context.json 的 body 相等。永久题号为 L4H-20261215-031730-2B36-SunCircularSophieGermainSums，内部记录为 6b20b14a2b3d673d08892b36。修订 1 的 review-context.json 与 coordinates.json 相同，也与原审核记录除操作字段外相同，审核状态为 awaiting_review。冻结源提交为 d4c63eb0d897b39245eef202cbb69d6e79b32946。冻结 Target.lean 与管理端保存的 leanStatement 字节相等，其 SHA-256 为 162230d4fb8882d07995a625f49591cb228f37ac0b9c67b44a0d7c3817561192。README 的标题、题面、来源及定义与管理英文主字段相同。中文题面和定义由管理翻译字段提供。逐项比较两种语言的公式和句义，范围 n>2、排列与标号的上下标、n+1 条边及末项回首项、分式的括项、逐边见证和 p 与 2p+1 的素性均一致。https://github.com/lean4human/L4H-20261215-031730-2B36-SunCircularSophieGermainSums/blob/d4c63eb0d897b39245eef202cbb69d6e79b32946/README.md#L5 https://github.com/lean4human/L4H-20261215-031730-2B36-SunCircularSophieGermainSums/blob/d4c63eb0d897b39245eef202cbb69d6e79b32946/lean/targets/proposition/Target.lean#L4\n\n实际保存的两条引文均定位到 v9 第 13 页。猜想 3.12 的引文角色为 original-conjecture，署名 Zhi-Wei Sun、年份 2013 对应原文题前日期。备注 3.12 以无角色的背景引文登记。两条均保存了中文定位，预览省略来源署名对象和引文翻译字段，正文保存齐全。主题为 number-theory 与 combinatorics，双语标签对应数论与组合数学。来源类别为 research-paper，体裁为 conjecture，targetRegistration.kind 为 open-question，均与固定论文一致。该登记对后续解答状态注明未核实。管理 assumptions 只有术语定义，目标也只有原题的 n>2 限制和结论中的素性及精确等式。https://arxiv.org/pdf/1309.1679v9#page=13\n\n指定公开查重回执的 q-3、sun-3.12、paper-arxiv、paper-title 四项均为 HTTP 200、空候选且无续页。这四条只记录各自的查询结果。固定全文目录同时附有另一题 L4H-20261215-000258-25C0-SunCircularCoprimePermutation 的证明档案，题号为 3.9，要求预定首尾及相邻和分别与 n−1 和 n+1 互素。该档案的 proved 状态归于 3.9。所给材料没有确证 3.12 的后续书面解答。审核按已受理样例的字段组织，以静态阅读与逐字锚点核对为依据。https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13",
+  "source_digest": "aebc122abbe62fb71ae8a61b85b5ca6fdfc338a8f219cc156feecfaf71fd085c",
+  "target_id": "proposition"
+}
